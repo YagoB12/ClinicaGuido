@@ -28,7 +28,8 @@ namespace ProyectoAnalisisClinica.Utils
             var issuer = jwtSection["Issuer"];
             var audience = jwtSection["Audience"];
             var keyRaw = jwtSection["Key"];
-            var expireMinutes = Convert.ToDouble(jwtSection["ExpireMinutes"]);
+            // Si Jwt:ExpireMinutes no esta configurado, el token dura 8 horas (antes vencia al instante).
+            var expireMinutes = double.TryParse(jwtSection["ExpireMinutes"], out var minutes) && minutes > 0 ? minutes : 480;
 
             if (string.IsNullOrWhiteSpace(keyRaw))
                 throw new InvalidOperationException("Jwt:Key no está configurado.");
